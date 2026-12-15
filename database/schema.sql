@@ -40,10 +40,15 @@ BEFORE UPDATE ON students
 FOR EACH ROW
 EXECUTE FUNCTION set_updated_at();
 
+DELETE FROM users
+WHERE email = 'admin@studentms.local';
+
 INSERT INTO users (email, password_hash, full_name)
 VALUES (
-  'admin@studentms.local',
-  '$2a$10$GBj74xbHJJF1ZCnxewTBzepb4P8HJ9lEWLsgVxxX53Tr1qloQqhWO',
+  'admin@gmail.com',
+  '$2a$10$aaZWcbDOlD6GWiSTDekLHueNKHjDL4XEBuF2RI2U6C7Eteg0hUpp.',
   'Administrator'
 )
-ON CONFLICT (email) DO NOTHING;
+ON CONFLICT (email) DO UPDATE
+SET password_hash = EXCLUDED.password_hash,
+    full_name = EXCLUDED.full_name;

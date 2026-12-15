@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 export default function Login() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@studentms.local');
+  const [email, setEmail] = useState('admin@gmail.com');
   const [password, setPassword] = useState('admin123');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -50,7 +50,7 @@ export default function Login() {
             <div className="input-icon"><LockKeyhole /><input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></div>
           </label>
           <button className="button primary login-button" disabled={busy}>{busy ? 'Signing in...' : 'Sign In'}</button>
-          <small className="login-hint">Demo: admin@studentms.local / admin123</small>
+          <small className="login-hint">Demo: admin@gmail.com / admin123</small>
         </form>
       </section>
     </div>

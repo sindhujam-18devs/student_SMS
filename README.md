@@ -80,7 +80,7 @@ Backend: `http://localhost:5000`
 
 Demo login:
 
-- Email: `admin@studentms.local`
+- Email: `admin@gmail.com`
 - Password: `admin123`
 
 ## API endpoints
